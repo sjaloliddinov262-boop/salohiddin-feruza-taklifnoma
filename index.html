@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salohiddin va Feruza — Nikoh To‘yiga Taklifnoma</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        ivoryDark: '#F2EDE4',
+                        gold: '#C5A059',
+                        goldLight: '#DFC58B',
+                        goldDark: '#9E7B36',
+                        espresso: '#2C241E',
+                        taupe: '#6E6259'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #2C241E;
+            overflow-x: hidden;
+        }
+
+        /* Nozik naqshli fon tekstura */
+        .bg-ornament {
+            background-image: radial-gradient(rgba(197, 160, 89, 0.14) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        /* Oltin gradient matn */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #9E7B36 0%, #C5A059 45%, #DFC58B 70%, #9E7B36 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Oltin chegara va soya */
+        .gold-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            box-shadow: 0 12px 35px -10px rgba(44, 36, 30, 0.08);
+        }
+
+        /* Sekin ochilish animatsiyasi */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Musiqa to'lqini animatsiyasi */
+        @keyframes pulseWave {
+            0%, 100% { transform: scaleY(0.4); }
+            50% { transform: scaleY(1); }
+        }
+        .wave-bar {
+            animation: pulseWave 1.1s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+
+        /* Suzuvchi oltin zarralar kanvasi */
+        #petals-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold/20 selection:text-espresso bg-ornament">
+
+    <!-- Fon zarralari animatsiyasi -->
+    <canvas id="petals-canvas"></canvas>
+
+    <!-- Yuqori suzuvchi boshqaruv paneli (Musiqa va Ulashish) -->
+    <div class="fixed top-4 right-4 z-50 flex items-center gap-2">
+        <button id="music-toggle" type="button" aria-label="Musiqani yoqish yoki o‘chirish"
+            class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white/90 backdrop-blur-md border border-gold/40 text-espresso shadow-md hover:border-gold transition-all text-xs sm:text-sm font-medium">
+            <span id="music-icon" class="text-goldDark">
+                <!-- Play icon -->
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <div id="music-bars" class="hidden items-end gap-0.5 h-3.5">
+                <span class="w-0.5 h-full bg-gold wave-bar"></span>
+                <span class="w-0.5 h-full bg-gold wave-bar"></span>
+                <span class="w-0.5 h-full bg-gold wave-bar"></span>
+                <span class="w-0.5 h-full bg-gold wave-bar"></span>
+            </div>
+            <span id="music-label">Musiqa</span>
+        </button>
+
+        <button id="share-top-btn" type="button" aria-label="Taklifnomani ulashish"
+            class="p-2.5 rounded-full bg-white/90 backdrop-blur-md border border-gold/40 text-goldDark shadow-md hover:bg-gold hover:text-white transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- ASOSIY KONTENT -->
+    <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+
+        <!-- 1. HERO SECTION (KIRISH QISMI) -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center py-14 relative">
+            <!-- Nafis tashqi ramka -->
+            <div class="w-full gold-card rounded-3xl p-6 sm:p-12 md:p-14 relative overflow-hidden">
+                <!-- Burchak bezaklari (SVG) -->
+                <svg class="absolute top-3 left-3 w-14 h-14 text-gold/40" viewBox="0 0 100 100" fill="none">
+                    <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="25" cy="25" r="3" fill="currentColor"/>
+                </svg>
+                <svg class="absolute top-3 right-3 w-14 h-14 text-gold/40 rotate-90" viewBox="0 0 100 100" fill="none">
+                    <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="25" cy="25" r="3" fill="currentColor"/>
+                </svg>
+                <svg class="absolute bottom-3 left-3 w-14 h-14 text-gold/40 -rotate-90" viewBox="0 0 100 100" fill="none">
+                    <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="25" cy="25" r="3" fill="currentColor"/>
+                </svg>
+                <svg class="absolute bottom-3 right-3 w-14 h-14 text-gold/40 rotate-180" viewBox="0 0 100 100" fill="none">
+                    <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="2"/>
+                    <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+                    <circle cx="25" cy="25" r="3" fill="currentColor"/>
+                </svg>
+
+                <!-- Yuqori monogramma -->
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full border border-gold/50 bg-ivory mb-5 shadow-inner">
+                    <span class="font-serif text-2xl font-semibold tracking-widest text-goldDark">S&amp;F</span>
+                </div>
+
+                <p class="uppercase tracking-[0.28em] text-xs sm:text-sm text-goldDark font-medium mb-4">
+                    Nikoh to‘yiga taklifnoma
+                </p>
+
+                <!-- Kuyov va kelin ismlari -->
+                <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold leading-tight text-espresso my-2">
+                    <span class="block">Salohiddin</span>
+                    <span class="block font-serif italic text-3xl sm:text-4xl text-gold my-1">&amp;</span>
+                    <span class="block">Feruza</span>
+                </h1>
+
+                <!-- Dekorativ ajratuvchi chiziq -->
+                <div class="flex items-center justify-center gap-3 my-6">
+                    <span class="h-px w-14 sm:w-20 bg-gradient-to-r from-transparent to-gold"></span>
+                    <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+                    </svg>
+                    <span class="h-px w-14 sm:w-20 bg-gradient-to-l from-transparent to-gold"></span>
+                </div>
+
+                <!-- Sana va manzil qisqacha -->
+                <div class="space-y-1.5">
+                    <p class="font-serif text-2xl sm:text-3xl font-medium tracking-wide text-espresso">
+                        27 • Dekabr • 2026
+                    </p>
+                    <p class="text-sm sm:text-base text-taupe">
+                        Soat 13:00 • Rishton tumani, <span class="font-medium text-espresso">“Qandak”</span> to‘yxonasi
+                    </p>
+                </div>
+
+                <!-- Pastga tushish tugmasi -->
+                <div class="mt-8">
+                    <a href="#taklif-matni" class="inline-flex flex-col items-center text-xs uppercase tracking-widest text-goldDark hover:text-espresso transition-colors group">
+                        <span>Batafsil</span>
+                        <svg class="w-5 h-5 mt-1 animate-bounce text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SAMIMIY TAKLIF MATNI -->
+        <section id="taklif-matni" class="py-10 reveal">
+            <div class="gold-card rounded-3xl p-7 sm:p-11 text-center relative">
+                <span class="inline-block text-gold text-2xl mb-2">❦</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mb-5">
+                    Aziz va qadrli mehmonimiz!
+                </h2>
+                <p class="text-base sm:text-lg leading-relaxed text-taupe max-w-xl mx-auto font-normal">
+                    Hayotimizdagi eng baxtli, yorqin va unutilmas kunda — ikki qalb birlashib, yangi oila barpo etilayotgan quvonchli oqshomda sizni aziz mehmonimiz bo‘lishga chin dildan taklif etamiz!
+                </p>
+                <p class="text-base sm:text-lg leading-relaxed text-taupe max-w-xl mx-auto mt-4">
+                    Sizning tashrifingiz, samimiy tabassumingiz va duolaringiz biz uchun eng katta baxt va sharafdir.
+                </p>
+
+                <div class="mt-8 pt-6 border-t border-gold/25 inline-block px-6">
+                    <p class="text-xs uppercase tracking-[0.2em] text-taupe mb-1">Hurmat va ehtirom ila,</p>
+                    <p class="font-serif italic text-2xl sm:text-3xl font-semibold text-goldDark">
+                        Salohiddin va Feruza
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. VAQT HISOBLAGICHI (COUNTDOWN) -->
+        <section class="py-6 reveal">
+            <div class="gold-card rounded-3xl p-6 sm:p-9 text-center">
+                <p class="uppercase tracking-[0.22em] text-xs text-goldDark font-semibold mb-2">
+                    Baxtli kunimizgacha
+                </p>
+                <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mb-6">
+                    Qolgan vaqt
+                </h3>
+
+                <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-lg mx-auto">
+                    <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-2 shadow-sm">
+                        <span id="days" class="block font-serif text-3xl sm:text-4xl font-bold text-espresso">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-taupe mt-1 block">Kun</span>
+                    </div>
+                    <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-2 shadow-sm">
+                        <span id="hours" class="block font-serif text-3xl sm:text-4xl font-bold text-espresso">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-taupe mt-1 block">Soat</span>
+                    </div>
+                    <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-2 shadow-sm">
+                        <span id="minutes" class="block font-serif text-3xl sm:text-4xl font-bold text-espresso">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-taupe mt-1 block">Daqiqa</span>
+                    </div>
+                    <div class="rounded-2xl bg-ivory border border-gold/35 py-3.5 px-2 shadow-sm">
+                        <span id="seconds" class="block font-serif text-3xl sm:text-4xl font-bold text-goldDark">00</span>
+                        <span class="text-[11px] sm:text-xs uppercase tracking-wider text-taupe mt-1 block">Soniya</span>
+                    </div>
+                </div>
+                <p id="countdown-status" class="hidden mt-4 font-serif italic text-xl text-goldDark">
+                    Bugun baxtli to‘y kunimiz! Xush kelibsiz!
+                </p>
+            </div>
+        </section>
+
+        <!-- 4. TO‘Y MANZILI VA VAQTI -->
+        <section class="py-6 reveal">
+            <div class="gold-card rounded-3xl p-7 sm:p-10">
+                <div class="text-center mb-8">
+                    <p class="uppercase tracking-[0.22em] text-xs text-goldDark font-semibold mb-1">Marosim tafsilotlari</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Qachon va Qayerda?</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-7">
+                    <!-- Sana va Vaqt kartasi -->
+                    <div class="rounded-2xl bg-ivory/90 border border-gold/30 p-5 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gold/15 text-goldDark flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-taupe font-medium">Sana va Vaqt</p>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso mt-0.5">27-dekabr, 2026-yil</p>
+                            <p class="text-sm text-goldDark font-medium mt-0.5">Yakshanba • Soat 13:00 da</p>
+                        </div>
+                    </div>
+
+                    <!-- Manzil kartasi -->
+                    <div class="rounded-2xl bg-ivory/90 border border-gold/30 p-5 flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gold/15 text-goldDark flex items-center justify-center shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase tracking-wider text-taupe font-medium">Manzil</p>
+                            <p class="font-serif text-xl sm:text-2xl font-semibold text-espresso mt-0.5">“Qandak” to‘yxonasi</p>
+                            <p class="text-sm text-taupe mt-0.5">Farg‘ona viloyati, Rishton tumani</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Harakat tugmalari: Xarita va Taqvimga qo'shish -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="https://www.google.com/maps/search/?api=1&query=Qandak+to'yxonasi+Rishton"
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-goldDark via-gold to-goldDark text-white font-medium shadow-lg shadow-gold/25 hover:opacity-95 active:scale-[0.99] transition-all">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                        </svg>
+                        <span>Xaritada ko‘rish (Google Maps)</span>
+                    </a>
+
+                    <button id="calendar-btn" type="button"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white border border-gold/50 text-espresso font-medium hover:bg-ivory transition-all">
+                        <svg class="w-5 h-5 text-goldDark" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>Taqvimga saqlash</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ISHTIROKNI TASDIQLASH (RSVP) VA TABRIK YOZISH -->
+        <section class="py-6 reveal">
+            <div class="gold-card rounded-3xl p-7 sm:p-10">
+                <div class="text-center mb-7">
+                    <p class="uppercase tracking-[0.22em] text-xs text-goldDark font-semibold mb-1">Mehmonlar javobi</p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">Ishtirok va Tilaklar</h2>
+                    <p class="text-sm text-taupe mt-2 max-w-md mx-auto">
+                        Tashrifingizni tasdiqlang va Salohiddin hamda Feruzaga samimiy tilaklaringizni yozib qoldiring.
+                    </p>
+                </div>
+
+                <form id="rsvp-form" class="space-y-4 max-w-lg mx-auto">
+                    <div>
+                        <label for="guest-name" class="block text-xs uppercase tracking-wider text-taupe font-medium mb-1.5">
+                            Ism va familiyangiz
+                        </label>
+                        <input type="text" id="guest-name" required placeholder="Masalan: Jasurbek Karimov"
+                            class="w-full px-4 py-3 rounded-2xl bg-ivory/80 border border-gold/35 text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs uppercase tracking-wider text-taupe font-medium mb-1.5">
+                            To‘yga tashrif buyurasizmi?
+                        </label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="Albatta boraman" checked class="peer sr-only">
+                                <div class="text-center py-3 px-3 rounded-2xl border border-gold/35 bg-ivory/70 text-sm font-medium text-taupe peer-checked:bg-gold/15 peer-checked:border-gold peer-checked:text-espresso transition-all">
+                                    ✨ Albatta boraman
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="attendance" value="Afsuski bora olmayman" class="peer sr-only">
+                                <div class="text-center py-3 px-3 rounded-2xl border border-gold/35 bg-ivory/70 text-sm font-medium text-taupe peer-checked:bg-gold/15 peer-checked:border-gold peer-checked:text-espresso transition-all">
+                                    💐 Bora olmayman
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="guest-wish" class="block text-xs uppercase tracking-wider text-taupe font-medium mb-1.5">
+                            Kelajak oilaga tilagingiz
+                        </label>
+                        <textarea id="guest-wish" rows="3" required placeholder="Baxtli va qo‘sha qarishsin! Uylari quvonchga to‘lsin..."
+                            class="w-full px-4 py-3 rounded-2xl bg-ivory/80 border border-gold/35 text-espresso placeholder:text-taupe/50 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 rounded-2xl bg-espresso text-ivory font-medium tracking-wide hover:bg-espresso/90 active:scale-[0.99] transition-all shadow-md">
+                        Tasdiqlash va Tilak yuborish
+                    </button>
+                </form>
+
+                <!-- Mehmonlar tilaklari ro'yxati -->
+                <div class="mt-10 pt-8 border-t border-gold/25">
+                    <h3 class="font-serif text-2xl font-semibold text-espresso text-center mb-5">
+                        Samimiy Tilaklar
+                    </h3>
+                    <div id="wishes-list" class="space-y-3.5 max-h-80 overflow-y-auto pr-1">
+                        <!-- JavaScript orqali to'ldiriladi -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PASTKI QISM (FOOTER VA ULASHISH) -->
+        <footer class="pt-8 text-center reveal">
+            <button id="share-bottom-btn" type="button"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white border border-gold/45 text-goldDark text-sm font-medium shadow-sm hover:bg-gold hover:text-white transition-all mb-6">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                </svg>
+                <span>Taklifnoma havolasini nusxalash</span>
+            </button>
+
+            <p class="font-serif italic text-xl text-espresso">Sizni intizorlik bilan kutamiz!</p>
+            <p class="text-xs text-taupe mt-2">Salohiddin &amp; Feruza • 27.12.2026 • Rishton</p>
+        </footer>
+    </main>
+
+    <!-- XABARNOMA (TOAST MESSAGE) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-espresso text-ivory text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        Xabar matni
+    </div>
+
+    <script>
+        // 1. TOAST XABARNOMA FUNKSIYASI (alert() o'rniga)
+        const toastEl = document.getElementById('toast');
+        let toastTimeout;
+        function showToast(message) {
+            toastEl.textContent = message;
+            toastEl.classList.remove('opacity-0', 'translate-y-3');
+            toastEl.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.remove('opacity-100', 'translate-y-0');
+                toastEl.classList.add('opacity-0', 'translate-y-3');
+            }, 3200);
+        }
+
+        // 2. VAQT HISOBLAGICHI (2026-yil 27-dekabr, soat 13:00)
+        const weddingDate = new Date('2026-12-27T13:00:00+05:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance <= 0) {
+                document.getElementById('countdown-grid').classList.add('hidden');
+                document.getElementById('countdown-status').classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // 3. TAQVIMGA SAQLASH (.ICS FAYL YUKLASH)
+        document.getElementById('calendar-btn').addEventListener('click', () => {
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Salohiddin va Feruza//Nikoh Toyi//UZ',
+                'BEGIN:VEVENT',
+                'DTSTART:20261227T080000Z',
+                'DTEND:20261227T120000Z',
+                'SUMMARY:Salohiddin va Feruza — Nikoh to‘yi',
+                'DESCRIPTION:Aziz mehmonimiz! Salohiddin va Feruzaning nikoh to‘yiga taklif etamiz. Manzil: Rishton tumani, Qandak to‘yxonasi.',
+                'LOCATION:Qandak to‘yxonasi, Rishton tumani',
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Salohiddin_va_Feruza_Toy.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('To‘y sanasi taqvim fayli sifatida yuklandi!');
+        });
+
+        // 4. HAVOLANI ULASHISH / NUSXALASH
+        function copyInvitationLink() {
+            const textToCopy = window.location.href;
+            const tempInput = document.createElement('input');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Taklifnoma havolasi nusxalandi!');
+            } catch (err) {
+                showToast('Havolani nusxalashda xatolik yuz berdi.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        document.getElementById('share-top-btn').addEventListener('click', copyInvitationLink);
+        document.getElementById('share-bottom-btn').addEventListener('click', copyInvitationLink);
+
+        // 5. RSVP VA TILAKLAR RO'YXATI
+        const defaultWishes = [
+            {
+                name: 'Sardorbek va oilasi',
+                status: 'Albatta boraman',
+                wish: 'Salohiddin va Feruza, baxtli va saodatli hayot kechiringlar! Uylaringiz doimo quvonch va barakaga to‘lsin.'
+            },
+            {
+                name: 'Dilnoza opa',
+                status: 'Albatta boraman',
+                wish: 'Ikki yoshga cheksiz baxt, mustahkam sog‘liq va qo‘sha qarishlik tilayman! To‘ylar muborak bo‘lsin!'
+            }
+        ];
+
+        function loadWishes() {
+            try {
+                const saved = localStorage.getItem('sf_wedding_wishes');
+                return saved ? JSON.parse(saved) : defaultWishes;
+            } catch (e) {
+                return defaultWishes;
+            }
+        }
+
+        function saveWishes(wishes) {
+            try {
+                localStorage.setItem('sf_wedding_wishes', JSON.stringify(wishes));
+            } catch (e) {
+                // LocalStorage cheklangan bo'lsa ham UI da ishlayveradi
+            }
+        }
+
+        let wishesData = loadWishes();
+        const wishesListEl = document.getElementById('wishes-list');
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        function renderWishes() {
+            wishesListEl.innerHTML = wishesData.map(item => `
+                <div class="rounded-2xl bg-ivory/90 border border-gold/25 p-4 transition-all">
+                    <div class="flex items-center justify-between gap-2 mb-1.5">
+                        <span class="font-semibold text-sm text-espresso">${escapeHTML(item.name)}</span>
+                        <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-gold/15 text-goldDark font-medium">
+                            ${escapeHTML(item.status)}
+                        </span>
+                    </div>
+                    <p class="text-sm text-taupe leading-relaxed">${escapeHTML(item.wish)}</p>
+                </div>
+            `).join('');
+        }
+        renderWishes();
+
+        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('guest-name');
+            const wishInput = document.getElementById('guest-wish');
+            const statusInput = document.querySelector('input[name="attendance"]:checked');
+
+            const newEntry = {
+                name: nameInput.value.trim(),
+                status: statusInput ? statusInput.value : 'Albatta boraman',
+                wish: wishInput.value.trim()
+            };
+
+            if (!newEntry.name || !newEntry.wish) return;
+
+            wishesData.unshift(newEntry);
+            saveWishes(wishesData);
+            renderWishes();
+
+            nameInput.value = '';
+            wishInput.value = '';
+            showToast('Rahmat! Javobingiz va tilagingiz qo‘shildi.');
+        });
+
+        // 6. ROMANTIK FORTEPIANO OHANGI (WEB AUDIO API)
+        let audioCtx = null;
+        let isPlaying = false;
+        let melodyInterval = null;
+
+        // Nafis arpedjio akkordlar ketma-ketligi (F maj7 -> C maj -> Dm7 -> Bb maj7)
+        const chords = [
+            [174.61, 220.00, 261.63, 329.63], // F4 maj7
+            [130.81, 196.00, 246.94, 261.63], // C maj
+            [146.83, 220.00, 261.63, 329.63], // Dm7
+            [116.54, 174.61, 220.00, 293.66]  // Bb maj7
+        ];
+        let step = 0;
+
+        function playSoftNote(freq, duration = 1.8) {
+            if (!audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function startAmbientMusic() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isPlaying = true;
+            document.getElementById('music-icon').classList.add('hidden');
+            document.getElementById('music-bars').classList.remove('hidden');
+            document.getElementById('music-bars').classList.add('flex');
+            document.getElementById('music-label').textContent = 'Tinglanmoqda';
+
+            const tick = () => {
+                if (!isPlaying) return;
+                const chordIndex = Math.floor(step / 4) % chords.length;
+                const noteIndex = step % 4;
+                playSoftNote(chords[chordIndex][noteIndex], 2.1);
+                step++;
+            };
+            tick();
+            melodyInterval = setInterval(tick, 680);
+        }
+
+        function stopAmbientMusic() {
+            isPlaying = false;
+            clearInterval(melodyInterval);
+            document.getElementById('music-icon').classList.remove('hidden');
+            document.getElementById('music-bars').classList.add('hidden');
+            document.getElementById('music-bars').classList.remove('flex');
+            document.getElementById('music-label').textContent = 'Musiqa';
+        }
+
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            if (isPlaying) {
+                stopAmbientMusic();
+            } else {
+                startAmbientMusic();
+            }
+        });
+
+        // 7. SCROLL REVEAL ANIMATSIYASI
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 8. SUZUVCHI OLTIN ZARRALAR (RESPONSIVE CANVAS)
+        const canvas = document.getElementById('petals-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(28, Math.floor(window.innerWidth / 35));
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2.5 + 1,
+                    speedY: Math.random() * 0.45 + 0.15,
+                    speedX: (Math.random() - 0.5) * 0.35,
+                    alpha: Math.random() * 0.45 + 0.15
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.y -= p.speedY;
+                p.x += p.speedX;
+
+                if (p.y < -10) {
+                    p.y = canvas.height + 10;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(197, 160, 89, ${p.alpha})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.onload = function () {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
